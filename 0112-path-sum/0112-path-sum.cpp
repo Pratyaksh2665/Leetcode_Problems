@@ -6,35 +6,23 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
- * right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
 class Solution {
 public:
-    bool flag = false;
-    void find(TreeNode* root, int tgt) {
-        if (!root)
-            return;
-
-        tgt -= root->val;    
+    bool trav(TreeNode* root,int tgt)
+    {
+        if(!root) return false;
         
-        if (tgt == 0 && !root->left && !root->right) {
-            flag = true;
-            return;
+        if(!root->left && !root->right && tgt==root->val)
+        {
+            return true;
         }
 
-        
-
-        find(root->left, tgt);
-        find(root->right, tgt);
-
-        tgt += root->val;
-
-        return;
+        return trav(root->left,tgt-root->val) || trav(root->right,tgt-root->val);
     }
-    bool hasPathSum(TreeNode* root, int tgt) {
-        find(root, tgt);
-        return flag;
+    bool hasPathSum(TreeNode* root, int targetSum) {
+        return trav(root,targetSum);
     }
 };
